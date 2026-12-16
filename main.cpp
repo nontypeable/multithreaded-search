@@ -4,7 +4,7 @@
 #include <thread>
 #include <vector>
 
-std::vector<int> findSubstring(const std::vector<std::string> lines, int left, int right, const std::string target) {
+std::vector<int> findSubstring(const std::vector<std::string>& lines, int left, int right, const std::string& target) {
     std::vector<int> occurrences;
 
     for (int i = left; i < right; i++) {
@@ -15,7 +15,7 @@ std::vector<int> findSubstring(const std::vector<std::string> lines, int left, i
     return occurrences;
 }
 
-std::vector<int> findSubstringParallel(const std::vector<std::string> lines, const std::string target, int threadsCount) {
+std::vector<int> findSubstringParallel(const std::vector<std::string>& lines, const std::string& target, int threadsCount) {
     int lines_count = lines.size();
     const int chunk = (lines_count + threadsCount - 1) / threadsCount;
 
@@ -39,7 +39,7 @@ std::vector<int> findSubstringParallel(const std::vector<std::string> lines, con
     for (int t = 0; t < threadsCount; ++t) {
         int left = t * chunk;
         for (auto& x : found[t]) {
-            result.push_back(left + x);
+            result.push_back(x);
         }
     }
     return result;
