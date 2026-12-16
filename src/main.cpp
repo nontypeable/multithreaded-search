@@ -46,7 +46,11 @@ std::vector<int> findSubstringParallel(const std::vector<std::string>& lines, co
 }
 
 int main() {
-    std::cout << "Hello!" << std::endl;
+    std::vector<std::string> lines = {"aa", "aaaa", "aaaaaa", "bb", "12", "asdf", "sdfg"};
+    std::vector<int> result = findSubstringParallel(lines, "aa", 3);
+    for (auto& i : result) {
+        std::cout << i << std::endl;
+    }
 
     return 0;
 }
