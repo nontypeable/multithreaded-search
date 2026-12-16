@@ -1,3 +1,5 @@
+#include "loader.h"
+
 #include <algorithm>
 #include <iostream>
 #include <string>
@@ -37,7 +39,6 @@ std::vector<int> findSubstringParallel(const std::vector<std::string>& lines, co
 
     std::vector<int> result;
     for (int t = 0; t < threadsCount; ++t) {
-        int left = t * chunk;
         for (auto& x : found[t]) {
             result.push_back(x);
         }
@@ -45,11 +46,31 @@ std::vector<int> findSubstringParallel(const std::vector<std::string>& lines, co
     return result;
 }
 
-int main() {
-    std::vector<std::string> lines = {"aa", "aaaa", "aaaaaa", "bb", "12", "asdf", "sdfg"};
-    std::vector<int> result = findSubstringParallel(lines, "aa", 3);
-    for (auto& i : result) {
-        std::cout << i << std::endl;
+int main(int argc, char** argv) {
+    std::string path = (argc > 1) ? argv[1] : "data/words.txt";
+    std::string target = (argc > 2) ? argv[2] : "target";
+
+    int threadsCount = static_cast<int>(std::thread::hardware_concurrency());
+    if (threadsCount <= 0) {
+        threadsCount = 4;
+    }
+    if (argc > 3) {
+        threadsCount = std::stoi(argv[3]);
+    }
+    if (threadsCount <= 0) {
+        threadsCount = 1;
+    }
+
+    std::vector<std::string> lines;
+    if (!loadLines(path, lines)) {
+        std::cerr << "cannot open file: " << path << std::endl;
+        return 1;
+    }
+
+    std::vector<int> result = findSubstringParallel(lines, target, threadsCount);
+
+    for (std::size_t i = 0; i < result.size(); ++i) {
+        std::cout << "  line " << result[i] << ": " << lines[result[i]] << "\n";
     }
 
     return 0;
